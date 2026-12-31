@@ -129,3 +129,31 @@ DNS Private ResolverのOutbound Endpointと関連付けて利用する。
 ※補足： DNS Forwarding RulesetをHub VNetに適用するには、Hub VNetとルールセットのVirtual Network Linkを構成する。  
 今回のようにSpokeのDNSサーバーをHubのInbound Endpointに指定する方式では、Hub側で受信したDNS問い合わせにルールセットを適用する構成が考えられる。  
 Inbound EndpointのあるHubに、Inbound Endpoint自身へ転送するルールを設定するとDNSループになるため注意する。
+
+<br>
+
+## 3-4 VPN Gateway
+**役割：AzureのHub VNetとオンプレミスネットワークをVPN接続する**
+Azureとオンプレミスを安全につなぐサービス
+
+VPNを利用することで、インターネットなどの公衆ネットワークを経由しながら、暗号化された通信経路を構築できる。
+
+今回の構成では、Azure側とオンプレミス側にそれぞれVPN接続のための仕組みを用意。
+- Azure側：VPN Gateway
+- オンプレミス側：VPN装置、またはVPN接続を構成したゲートウェイ
+
+<br>
+
+## 3-5 Log Analytics Workspace
+**役割：Azure内のさまざまなログを集めて、問題の調査や通信状況の確認に利用する**
+ログを集約して検索・分析する場所
+
+今回の構成では、主に以下のログを集約。
+- 仮想ネットワークフローログの分析結果
+- DNS Resolver Policyの診断ログ
+
+例えば、以下のような調査ができる。
+- どのIPアドレスから通信が発生したのか？
+- どのIPアドレスに通信したのか？
+- DNSでどのドメイン名を問い合わせたのか？
+- DNSの問い合わせが許可されたのか、ブロックされたのか？
