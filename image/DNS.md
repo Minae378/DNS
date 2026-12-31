@@ -109,26 +109,23 @@ DNSは、ドメイン名からIPアドレスを調べる仕組み。
 ※注意：InboundとOutboundにはそれぞれ専用のサブネットが必要。  
 　　　　他のリソースと共用できません。
 
+<br>
 
+## 3-3 DNS Forwarding Ruleset（DNS転送ルールセット）
+DNS問い合わせをどこに転送するか決めるルール  
+DNS Private ResolverのOutbound Endpointと関連付けて利用する。
 
-DNS Forwarding Ruleset（DNS転送ルールセット）
+〔設定例〕
+| 項目 | 設定例 |
+| ---- | ---- |
+| ドメイン名 | test.co.jp |
+| 転送先DNSサーバー | ADサーバー1のIP |
+| 代替DNSサーバー | ADサーバー2のIP |
+| ポート | 53 |
+| プロトコル | UDP/TCP |
 
+この設定によって、test.co.jp の名前解決要求を**オンプレミスのADサーバー**へ転送できます。
 
-DNS問い合わせをどこに転送するか決めるルール
-
-DNS Private ResolverのOutbound Endpointと関連付けて利用します。
-
-
-今回の設定例は次のとおりです。
-項目	設定例
-ドメイン名	test.co.jp
-転送先DNSサーバー	ADサーバー1のIP
-代替DNSサーバー	ADサーバー2のIP
-ポート	53
-プロトコル	UDP/TCP
-この設定によって、test.co.jp の名前解決要求をオンプレミスのADサーバーへ転送できます。
-
-例えば、SpokeのVMから server.test.co.jp のIPアドレスを調べたい場合、DNS Forwarding Rulesetのルールに従ってADサーバーへ問い合わせが転送されます。
-
-補足： DNS Forwarding RulesetをHub VNetに適用するには、Hub VNetとルールセットのVirtual Network Linkを構成します。今回のようにSpokeのDNSサーバーをHubのInbound Endpointに指定する方式では、Hub側で受信したDNS問い合わせにルールセットを適用する構成が考えられます。Inbound EndpointのあるHubに、Inbound Endpoint自身へ転送するルールを設定するとDNSループになるため注意してください。
-Microsoft Learn+1
+※補足： DNS Forwarding RulesetをHub VNetに適用するには、Hub VNetとルールセットのVirtual Network Linkを構成する。  
+今回のようにSpokeのDNSサーバーをHubのInbound Endpointに指定する方式では、Hub側で受信したDNS問い合わせにルールセットを適用する構成が考えられる。  
+Inbound EndpointのあるHubに、Inbound Endpoint自身へ転送するルールを設定するとDNSループになるため注意する。
